@@ -1,11 +1,25 @@
 ## Chris Wilhelm - 05 Attention Paper Response - 2026-11-29 - CS5771 Fall 2026
 
+###  Attention Is All You Need — Vaswani et al. (2017)
+
 ### 1. What specific limitation of RNNs does self-attention remove, and what new cost does it introduce (consider the complexity table in the paper)?
 
-Bias correction terms help correct the optimizer at the very beginning when its gradient-tracking variables have been initialized to zero.  These terms re-calibrate the optimizer to account for the "start from zero" where it hasn't accumulated much gradient history yet.  Without the bias correction, the initial steps of learning could be incorrectly sized because the gradient-tracking variables are biased toward their initial values of zero. Depending on the relative effects of these estimates, the optimizer could take steps that are too large, or too small, potentially making early training unstable.
+
+The specific limitation of RNNs removed is the sequential processing of data.  That is, RNNs depend on the hidden state produced by the previous step, which limits the ability to parallelize computations.  Self-attention removes this limitation.  However, per the complexity table, the new time complexity (big-O) introduced for computational complexity per layer is that self-attention scales quadratically with sequence length.  Doubling the sequence length quadruples the number of pairwise attention scores.
+
+-------
+
+| Measurement | RNN | Self-attention |
+| --- | --- | --- |
+| Computational complexity per layer | \(O(nd^2)\) | \(O(n^2d)\) |
+| Sequential operations | \(O(n)\) | \(O(1)\) |
+| Maximum path length | \(O(n)\) | \(O(1)\) |
+
+-------
+
 
 ### 2. Why does the architecture need positional encodings at all, and what does that tell you about what attention by itself does and does not represent?
 
-There are two compelling reasons why practitioners accept the slightly less accurate generalization of Adam than a well-tuned SGD.  The first is convenience.  The second is speed.  SGD requires more careful tuning of hyperparameters, particularly the learning rate and momentum, to achieve comparable performance.  It could take hours, or longer, to effectively tune SGD.  On the other hand, ADAM adapts per-parameter and uses momentum tracking.  When training massive models like an LLM, the reduced tuning effort and reliable optimization behavior of Adam can be worth accepting a potential disadvantage in generalization.  In summary, the gain in speed, stability, and ease of use provided by ADAM outweigh the theoretical deficit of generalization power when building massive systems.  "If it works well enough and fast enough on a variety of complex problems, it's better than the theoretically *perfect* method that requires too much manual tuning."
+The architecture needs positional encodings to retain the information about the order of tokens in a sequence.  For example, the sentences "Yes, that is it!" and "It is that, yes!" mean the same thing, but unless you are Yoda, the second sentence sounds strange.  Furthermore, the difference in sequence of tokens could change the meaning.  "The dog bit the man" versus "The man bit the dog" as another example.  Attention by itself does provide a mechanism for learning the relationships between tokens, but positional encoding provides the information about the order.  In section 3.5, the paper addresses using sine and cosine based functions for positional encoding with the attention based transformer.
 
-An example we just worked with in Dr. Vakanski's python course was changing Adam's learning rates between 1e-3 to 1e-5 and measuring performance.  Eventually, we added a ReduceLROnPlateau keras callback which automatically slowed the learning rate when validation loss starts to plateau.  With practice and understanding, the adam optimizer and callback function works excellently.
+Something relevant to observe related to our project is that a transformer is not necessarily the best model simply because it is a more advanced architecture.  In a production environment that is processing millions of DNS queries, searching for malicious domain names, improvements in classification accuracy would need to justify any additional computational expense at inference time.  We would need to score the transformer-based domain generation algorithm classification against the TF-IDF and Bi-LSTM models to determine which is best for our application.
