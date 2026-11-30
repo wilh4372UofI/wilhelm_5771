@@ -1,0 +1,11 @@
+## Chris Wilhelm - 04 ADAM Paper Response - 2026-10-30 - CS5771 Fall 2026
+
+### 1. Explain the role of the bias-correction terms. What would go wrong in early training steps without them?
+
+Bias correction terms help correct the optimizer at the very beginning when its gradient-tracking variables have been initialized to zero.  These terms re-calibrate the optimizer to account for the "start from zero" where it hasn't accumulated much gradient history yet.  Without the bias correction, the initial steps of learning could be incorrectly sized because the gradient-tracking variables are biased toward their initial values of zero. Depending on the relative effects of these estimates, the optimizer could take steps that are too large, or too small, potentially making early training unstable.
+
+### 2. Adam often generalizes slightly worse than well-tuned SGD on vision tasks yet dominates in practice. Why do practitioners accept that trade?
+
+There are two compelling reasons why practitioners accept the slightly less accurate generalization of Adam than a well-tuned SGD.  The first is convenience.  The second is speed.  SGD requires more careful tuning of hyperparameters, particularly the learning rate and momentum, to achieve comparable performance.  It could take hours, or longer, to effectively tune SGD.  On the other hand, ADAM adapts per-parameter and uses momentum tracking.  When training massive models like an LLM, the reduced tuning effort and reliable optimization behavior of Adam can be worth accepting a potential disadvantage in generalization.  In summary, the gain in speed, stability, and ease of use provided by ADAM outweigh the theoretical deficit of generalization power when building massive systems.  "If it works well enough and fast enough on a variety of complex problems, it's better than the theoretically *perfect* method that requires too much manual tuning."
+
+An example we just worked with in Dr. Vakanski's python course was changing Adam's learning rates between 1e-3 to 1e-5 and measuring performance.  Eventually, we added a ReduceLROnPlateau keras callback which automatically slowed the learning rate when validation loss starts to plateau.  With practice and understanding, the adam optimizer and callback function works excellently.

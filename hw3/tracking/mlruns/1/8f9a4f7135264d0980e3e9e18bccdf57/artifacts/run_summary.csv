@@ -1,0 +1,2 @@
+run_id,experiment_id,status,learning_rate,epochs,layer_sizes,batch_size,seed,n_samples,optimizer,loss_function,activation,dataset,train_samples,test_samples,shuffle,pytorch_version,mlflow_version,trainable_parameters,train_loss,train_accuracy,test_loss,test_accuracy
+8f9a4f7135264d0980e3e9e18bccdf57,1,FINISHED,0.001,50,"[2, 16, 256, 16, 2]",32,0,200,Adam,CrossEntropyLoss,ReLU,two_moons,160,40,False,2.15.0+cu132,3.18.0,8546,0.0124408645555377,1.0,0.03126764288172126,0.975
