@@ -1,0 +1,19 @@
+{
+  "choice": {
+    "code": "R005",
+    "run_id": "8600d9d858be49d4bf7cfb2810db08bb",
+    "threshold": 0.85594904,
+    "accuracy": 0.9719394890241893,
+    "precision": 0.9896329256437154,
+    "recall": 0.9538851851851852,
+    "f1": 0.9714302956923848,
+    "roc_auc": 0.9965948564070113,
+    "average_precision": 0.9968757759535547,
+    "false_positive_rate": 0.009997443203924867
+  },
+  "config": {
+    "hidden_size": 128,
+    "learning_rate": 0.001
+  },
+  "run_id": "b1f6cf4a12964c699adbe16ec52bab99"
+}
