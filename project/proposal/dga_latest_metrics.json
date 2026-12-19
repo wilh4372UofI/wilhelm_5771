@@ -1,0 +1,22 @@
+{
+  "run_id": "R001",
+  "timestamp_utc": "2026-11-17T04:45:22.526728+00:00",
+  "model": "TFIDF-char-2-3 + LogisticRegression",
+  "n_samples": 539869,
+  "cv": "StratifiedKFold(3), training partition only",
+  "seed": 42,
+  "feature_fit": "inside Pipeline / each fold",
+  "test_touched": false,
+  "accuracy_cv_mean": 0.9376515416699331,
+  "precision_cv_mean": 0.9490062314760624,
+  "recall_cv_mean": 0.9250407407407408,
+  "f1_cv_mean": 0.9368694155109664,
+  "roc_auc_cv_mean": 0.9839364068036858,
+  "average_precision_cv_mean": 0.9856764020083774,
+  "accuracy_cv_std": 0.00012469578197732683,
+  "precision_cv_std": 0.0007207891400426857,
+  "recall_cv_std": 0.0010436692684170272,
+  "f1_cv_std": 0.00018473637992076058,
+  "roc_auc_cv_std": 0.00011120289105189244,
+  "average_precision_cv_std": 0.0001664174495196471
+}

@@ -1,0 +1,43 @@
+Rows after deduplication: 674,836
+Duplicate domains removed: 61
+Train rows: 539,868; test rows: 134,968
+Train class counts [benign, malicious]: [269869, 269999]
+Test class counts [benign, malicious]: [67468, 67500]
+
+Starting training-partition cross-validation...
+[Parallel(n_jobs=1)]: Done   5 out of   5 | elapsed:  1.5min finished
+
+5-fold cross-validation results (training partition):
+accuracy          : 0.9317 +/- 0.0005
+precision         : 0.9205 +/- 0.0010
+recall            : 0.9450 +/- 0.0016
+f1                : 0.9326 +/- 0.0005
+roc_auc           : 0.9834 +/- 0.0002
+average_precision : 0.9853 +/- 0.0002
+CV elapsed seconds: 90.7
+
+Fitting final model on the full training partition...
+
+Untouched test-set results (threshold = 0.50):
+Accuracy:           0.9310
+Malicious precision:0.9197
+Malicious recall:   0.9445
+Malicious F1:       0.9319
+ROC AUC:            0.9833
+Average precision:  0.9853
+Confusion matrix [ [TN, FP], [FN, TP] ]:
+[[61898  5570]
+ [ 3745 63755]]
+
+Classification report:
+              precision    recall  f1-score   support
+
+      benign       0.94      0.92      0.93     67468
+   malicious       0.92      0.94      0.93     67500
+
+    accuracy                           0.93    134968
+   macro avg       0.93      0.93      0.93    134968
+weighted avg       0.93      0.93      0.93    134968
+
+
+Saved model and metrics to: /mnt/c/Users/fairl/Documents/UofI/5771/Project/dga_model_output
